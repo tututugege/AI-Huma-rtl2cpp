@@ -1,0 +1,8 @@
+model/lib/
+model/bin/
+model/scratch/
+work/
+dump_chip/
+flow/agent/venv/
+*.profraw
+*.profdata

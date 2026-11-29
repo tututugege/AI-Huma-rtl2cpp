@@ -1,0 +1,1618 @@
+{
+ "chip_glue": {
+  "kind": "glue",
+  "type": "chip",
+  "paths": [
+   "chip"
+  ],
+  "absorbed": [],
+  "cut": [
+   [
+    "u_soc_top",
+    "soc_top"
+   ]
+  ],
+  "sv_types": []
+ },
+ "soc_top_glue": {
+  "kind": "glue",
+  "type": "soc_top",
+  "paths": [
+   "soc_top"
+  ],
+  "absorbed": [
+   "u_rst_sweep"
+  ],
+  "cut": [
+   [
+    "u_core",
+    "core_top"
+   ],
+   [
+    "u_mem",
+    "mem_top"
+   ]
+  ],
+  "sv_types": [
+   "soc_top",
+   "ttg_rst_sweep"
+  ]
+ },
+ "core_top_glue": {
+  "kind": "glue",
+  "type": "core_top",
+  "paths": [
+   "soc_top.u_core"
+  ],
+  "absorbed": [],
+  "cut": [
+   [
+    "u_back",
+    "back_top"
+   ],
+   [
+    "u_front",
+    "core_front"
+   ]
+  ],
+  "sv_types": [
+   "core_top"
+  ]
+ },
+ "back_top_glue": {
+  "kind": "glue",
+  "type": "back_top",
+  "paths": [
+   "soc_top.u_core.u_back"
+  ],
+  "absorbed": [
+   "u_br_redirect",
+   "u_glue",
+   "u_iss_rr"
+  ],
+  "cut": [
+   [
+    "u_csr",
+    "csr"
+   ],
+   [
+    "u_dis",
+    "dispatch"
+   ],
+   [
+    "u_dtlb",
+    "tlb_mmu"
+   ],
+   [
+    "u_exu",
+    "exu"
+   ],
+   [
+    "u_ftq_ibuf",
+    "ftq_ibuf"
+   ],
+   [
+    "u_idu",
+    "idu"
+   ],
+   [
+    "u_isu",
+    "isu"
+   ],
+   [
+    "u_lsu",
+    "lsu"
+   ],
+   [
+    "u_prf",
+    "prf"
+   ],
+   [
+    "u_ren",
+    "ren"
+   ],
+   [
+    "u_rob",
+    "rob"
+   ]
+  ],
+  "sv_types": [
+   "back_top",
+   "back_br_redirect",
+   "back_top_glue",
+   "iss_rr_reg"
+  ]
+ },
+ "csr": {
+  "kind": "subtree",
+  "type": "csr",
+  "paths": [
+   "soc_top.u_core.u_back.u_csr"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "csr",
+   "csr_wbuf",
+   "csr_trap",
+   "csr_trap_target",
+   "csr_trap_class",
+   "csr_cause_sel",
+   "ttg_onehot_mux",
+   "ttg_first_set",
+   "csr_regfile",
+   "csr_read",
+   "csr_irq"
+  ]
+ },
+ "dispatch": {
+  "kind": "subtree",
+  "type": "dispatch",
+  "paths": [
+   "soc_top.u_core.u_back.u_dis"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "dispatch",
+   "dispatch_core",
+   "dispatch_src_busy",
+   "dispatch_lsu_req",
+   "ttg_onehot_mux",
+   "dispatch_lsu_alloc",
+   "ttg_popcount",
+   "dispatch_iq_req",
+   "dispatch_iq_alloc",
+   "dispatch_inst_stage",
+   "dispatch_fire_ctl",
+   "dispatch_busy_table",
+   "dispatch_decompose"
+  ]
+ },
+ "tlb_mmu": {
+  "kind": "subtree",
+  "type": "tlb_mmu",
+  "paths": [
+   "soc_top.u_core.u_back.u_dtlb"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "tlb_mmu",
+   "tlb_mmu_core",
+   "tlb_mmu_store",
+   "ttg_first_set",
+   "tlb_mmu_early",
+   "tlb_mmu_lookup",
+   "ttg_onehot_mux",
+   "tlb_mmu_lane"
+  ],
+  "params": {
+   "IDX_W": "32'sh6"
+  }
+ },
+ "exu_glue": {
+  "kind": "glue",
+  "type": "exu",
+  "paths": [
+   "soc_top.u_core.u_back.u_exu"
+  ],
+  "absorbed": [
+   "g_agu[0].u_agu",
+   "g_agu[1].u_agu",
+   "g_agu[2].u_agu",
+   "g_agu[3].u_agu",
+   "g_agu[4].u_agu",
+   "g_bru[0].u_bru",
+   "g_bru[1].u_bru",
+   "g_sdu[0].u_sdu",
+   "g_sdu[1].u_sdu",
+   "g_sdu[2].u_sdu"
+  ],
+  "cut": [
+   [
+    "g_alu[0].u_alu",
+    "alu"
+   ],
+   [
+    "g_alu[1].u_alu",
+    "alu"
+   ],
+   [
+    "g_alu[2].u_alu",
+    "alu"
+   ],
+   [
+    "g_alu[3].u_alu",
+    "alu"
+   ],
+   [
+    "g_alu[4].u_alu",
+    "alu"
+   ],
+   [
+    "g_alu[5].u_alu",
+    "alu"
+   ],
+   [
+    "g_div[0].u_div",
+    "div_unit"
+   ],
+   [
+    "g_mul[0].u_mul",
+    "mul_unit"
+   ],
+   [
+    "g_mul[1].u_mul",
+    "mul_unit"
+   ],
+   [
+    "g_unit[0].g_pipe.u_fp",
+    "fp_pipe_unit"
+   ],
+   [
+    "g_unit[1].g_pipe.u_fp",
+    "fp_pipe_unit"
+   ],
+   [
+    "g_unit[2].g_pipe.u_fp",
+    "fp_pipe_unit"
+   ],
+   [
+    "g_unit[3].g_pipe.u_fp",
+    "fp_pipe_unit"
+   ],
+   [
+    "g_unit[4].g_pipe.u_fp",
+    "fp_pipe_unit"
+   ],
+   [
+    "g_unit[5].g_pipe.u_fp",
+    "fp_pipe_unit"
+   ],
+   [
+    "g_unit[6].g_div.u_fp",
+    "fp_div_unit"
+   ],
+   [
+    "g_unit[7].g_pipe.u_fp",
+    "fp_pipe_unit"
+   ],
+   [
+    "u_ctrl",
+    "exu_ctrl"
+   ]
+  ],
+  "sv_types": [
+   "exu",
+   "agu",
+   "bru",
+   "sdu"
+  ]
+ },
+ "alu": {
+  "kind": "subtree",
+  "type": "alu",
+  "paths": [
+   "soc_top.u_core.u_back.u_exu.g_alu[0].u_alu",
+   "soc_top.u_core.u_back.u_exu.g_alu[1].u_alu",
+   "soc_top.u_core.u_back.u_exu.g_alu[2].u_alu",
+   "soc_top.u_core.u_back.u_exu.g_alu[3].u_alu",
+   "soc_top.u_core.u_back.u_exu.g_alu[4].u_alu",
+   "soc_top.u_core.u_back.u_exu.g_alu[5].u_alu"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "alu",
+   "alu_bitcnt",
+   "ttg_popcount",
+   "ttg_onehot_mux",
+   "ttg_onehot_to_idx",
+   "ttg_first_set",
+   "alu_shift",
+   "alu_decode",
+   "alu_clmul"
+  ]
+ },
+ "div_unit": {
+  "kind": "subtree",
+  "type": "div_unit",
+  "paths": [
+   "soc_top.u_core.u_back.u_exu.g_div[0].u_div"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "div_unit",
+   "exu_iter_ctl",
+   "div_core"
+  ]
+ },
+ "mul_unit": {
+  "kind": "subtree",
+  "type": "mul_unit",
+  "paths": [
+   "soc_top.u_core.u_back.u_exu.g_mul[0].u_mul",
+   "soc_top.u_core.u_back.u_exu.g_mul[1].u_mul"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "mul_unit",
+   "mul_pipe",
+   "mul_core"
+  ]
+ },
+ "fp_pipe_unit_i2f": {
+  "kind": "subtree",
+  "type": "fp_pipe_unit",
+  "paths": [
+   "soc_top.u_core.u_back.u_exu.g_unit[0].g_pipe.u_fp",
+   "soc_top.u_core.u_back.u_exu.g_unit[1].g_pipe.u_fp"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "fp_pipe_unit",
+   "mul_pipe",
+   "fp_i2f_core"
+  ],
+  "params": {
+   "LAT": "32'sh2",
+   "MODE": "32'sh2",
+   "SYNTH_FPU": "1'h1"
+  }
+ },
+ "fp_pipe_unit_fma": {
+  "kind": "subtree",
+  "type": "fp_pipe_unit",
+  "paths": [
+   "soc_top.u_core.u_back.u_exu.g_unit[2].g_pipe.u_fp",
+   "soc_top.u_core.u_back.u_exu.g_unit[4].g_pipe.u_fp"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "fp_pipe_unit",
+   "mul_pipe",
+   "fp_fma_core"
+  ],
+  "params": {
+   "LAT": "32'sh4",
+   "MODE": "32'sh0",
+   "SYNTH_FPU": "1'h1"
+  }
+ },
+ "fp_pipe_unit_fmisc": {
+  "kind": "subtree",
+  "type": "fp_pipe_unit",
+  "paths": [
+   "soc_top.u_core.u_back.u_exu.g_unit[3].g_pipe.u_fp",
+   "soc_top.u_core.u_back.u_exu.g_unit[5].g_pipe.u_fp",
+   "soc_top.u_core.u_back.u_exu.g_unit[7].g_pipe.u_fp"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "fp_pipe_unit",
+   "mul_pipe",
+   "fp_misc_core",
+   "fp_fcvt_core"
+  ],
+  "params": {
+   "LAT": "32'sh2",
+   "MODE": "32'sh1",
+   "SYNTH_FPU": "1'h1"
+  }
+ },
+ "fp_div_unit": {
+  "kind": "subtree",
+  "type": "fp_div_unit",
+  "paths": [
+   "soc_top.u_core.u_back.u_exu.g_unit[6].g_div.u_fp"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "fp_div_unit",
+   "exu_iter_ctl",
+   "fp_div_core"
+  ],
+  "params": {
+   "SYNTH_FPU": "1'h1"
+  }
+ },
+ "exu_ctrl": {
+  "kind": "subtree",
+  "type": "exu_ctrl",
+  "paths": [
+   "soc_top.u_core.u_back.u_exu.u_ctrl"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "exu_ctrl",
+   "exu_ctrl_wb_rob",
+   "exu_ctrl_wb_prf",
+   "exu_ctrl_fu_view",
+   "exu_ctrl_slot",
+   "exu_ctrl_lsu_req",
+   "exu_ctrl_fu_out",
+   "exu_ctrl_fu_in",
+   "exu_ctrl_csr_req",
+   "exu_ctrl_br_arb",
+   "ttg_onehot_mux",
+   "exu_ctrl_port_arb"
+  ]
+ },
+ "ftq_ibuf": {
+  "kind": "subtree",
+  "type": "ftq_ibuf",
+  "paths": [
+   "soc_top.u_core.u_back.u_ftq_ibuf"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "ftq_ibuf",
+   "ftq_ptr",
+   "ftq_pc",
+   "ftq_meta",
+   "ttg_sram_1r1w",
+   "ibuf",
+   "ttg_onehot_mux",
+   "ftq_ibuf_ctrl",
+   "ttg_popcount",
+   "ftq_bpu"
+  ]
+ },
+ "idu": {
+  "kind": "subtree",
+  "type": "idu",
+  "paths": [
+   "soc_top.u_core.u_back.u_idu"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "idu",
+   "idu_decoder",
+   "idu_imm_gen",
+   "ttg_onehot_mux",
+   "idu_ctrl_decode"
+  ]
+ },
+ "isu_glue": {
+  "kind": "glue",
+  "type": "isu",
+  "paths": [
+   "soc_top.u_core.u_back.u_isu"
+  ],
+  "absorbed": [
+   "u_gate",
+   "u_wake_fp",
+   "u_wake_int",
+   "u_wb_gate"
+  ],
+  "cut": [
+   [
+    "g_iq[0].u_iq",
+    "isu_iq"
+   ],
+   [
+    "g_iq[1].u_iq",
+    "isu_iq"
+   ],
+   [
+    "g_iq[2].u_iq",
+    "isu_iq"
+   ],
+   [
+    "g_iq[3].u_iq",
+    "isu_iq"
+   ],
+   [
+    "g_iq[4].u_iq",
+    "isu_iq"
+   ],
+   [
+    "g_iq[5].u_iq",
+    "isu_iq"
+   ],
+   [
+    "u_wake_src",
+    "isu_wake_src"
+   ]
+  ],
+  "sv_types": [
+   "isu",
+   "isu_fp_gate",
+   "ttg_popcount",
+   "isu_wake_bus",
+   "isu_wb_gate"
+  ]
+ },
+ "isu_iq_q0": {
+  "kind": "subtree",
+  "type": "isu_iq",
+  "paths": [
+   "soc_top.u_core.u_back.u_isu.g_iq[0].u_iq"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "isu_iq",
+   "isu_iq_store",
+   "ttg_onehot_mux",
+   "isu_iq_select",
+   "ttg_first_set",
+   "ttg_popcount",
+   "isu_alloc_chain",
+   "ttg_pick_k"
+  ],
+  "params": {
+   "SIZE": "32'h20",
+   "DW": "32'h4",
+   "NP": "32'h3",
+   "QID": "32'sh0",
+   "AGE_EN": "1'h0",
+   "HAS_SRC2": "1'h1",
+   "HAS_SRC3": "1'h0",
+   "HAS_CANCEL": "1'h1",
+   "SRC1_DOM": "32'sh0",
+   "SRC2_DOM": "32'sh0",
+   "FP_TAGS": "32'sh60",
+   "INT_W": "32'h8",
+   "CANCEL_N": "32'sh4"
+  }
+ },
+ "isu_iq_q1": {
+  "kind": "subtree",
+  "type": "isu_iq",
+  "paths": [
+   "soc_top.u_core.u_back.u_isu.g_iq[1].u_iq"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "isu_iq",
+   "isu_iq_store",
+   "ttg_onehot_mux",
+   "isu_iq_select",
+   "ttg_pick_k",
+   "ttg_popcount",
+   "isu_alloc_chain",
+   "isu_age_matrix"
+  ],
+  "params": {
+   "SIZE": "32'h40",
+   "DW": "32'h6",
+   "NP": "32'h5",
+   "QID": "32'sh1",
+   "AGE_EN": "1'h1",
+   "HAS_SRC2": "1'h0",
+   "HAS_SRC3": "1'h0",
+   "HAS_CANCEL": "1'h1",
+   "SRC1_DOM": "32'sh0",
+   "SRC2_DOM": "32'sh0",
+   "FP_TAGS": "32'sh60",
+   "INT_W": "32'h8",
+   "CANCEL_N": "32'sh4"
+  }
+ },
+ "isu_iq_q2": {
+  "kind": "subtree",
+  "type": "isu_iq",
+  "paths": [
+   "soc_top.u_core.u_back.u_isu.g_iq[2].u_iq"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "isu_iq",
+   "isu_iq_store",
+   "ttg_onehot_mux",
+   "isu_iq_select",
+   "ttg_first_set",
+   "ttg_popcount",
+   "isu_alloc_chain",
+   "ttg_pick_k"
+  ],
+  "params": {
+   "SIZE": "32'h10",
+   "DW": "32'h4",
+   "NP": "32'h3",
+   "QID": "32'sh2",
+   "AGE_EN": "1'h0",
+   "HAS_SRC2": "1'h1",
+   "HAS_SRC3": "1'h0",
+   "HAS_CANCEL": "1'h1",
+   "SRC1_DOM": "32'sh0",
+   "SRC2_DOM": "32'sh2",
+   "FP_TAGS": "32'sh60",
+   "INT_W": "32'h8",
+   "CANCEL_N": "32'sh4"
+  }
+ },
+ "isu_iq_q3": {
+  "kind": "subtree",
+  "type": "isu_iq",
+  "paths": [
+   "soc_top.u_core.u_back.u_isu.g_iq[3].u_iq"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "isu_iq",
+   "isu_iq_store",
+   "ttg_onehot_mux",
+   "isu_iq_select",
+   "ttg_first_set",
+   "ttg_popcount",
+   "isu_alloc_chain",
+   "ttg_pick_k"
+  ],
+  "params": {
+   "SIZE": "32'h40",
+   "DW": "32'h5",
+   "NP": "32'h2",
+   "QID": "32'sh3",
+   "AGE_EN": "1'h0",
+   "HAS_SRC2": "1'h1",
+   "HAS_SRC3": "1'h0",
+   "HAS_CANCEL": "1'h1",
+   "SRC1_DOM": "32'sh0",
+   "SRC2_DOM": "32'sh0",
+   "FP_TAGS": "32'sh60",
+   "INT_W": "32'h8",
+   "CANCEL_N": "32'sh4"
+  }
+ },
+ "isu_iq_q4": {
+  "kind": "subtree",
+  "type": "isu_iq",
+  "paths": [
+   "soc_top.u_core.u_back.u_isu.g_iq[4].u_iq"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "isu_iq",
+   "isu_iq_store",
+   "ttg_onehot_mux",
+   "isu_iq_select",
+   "ttg_first_set",
+   "ttg_popcount",
+   "isu_alloc_chain",
+   "ttg_pick_k"
+  ],
+  "params": {
+   "SIZE": "32'h20",
+   "DW": "32'h4",
+   "NP": "32'h3",
+   "QID": "32'sh4",
+   "AGE_EN": "1'h0",
+   "HAS_SRC2": "1'h1",
+   "HAS_SRC3": "1'h1",
+   "HAS_CANCEL": "1'h1",
+   "SRC1_DOM": "32'sh1",
+   "SRC2_DOM": "32'sh1",
+   "FP_TAGS": "32'sh60",
+   "INT_W": "32'h8",
+   "CANCEL_N": "32'sh4"
+  }
+ },
+ "isu_iq_q5": {
+  "kind": "subtree",
+  "type": "isu_iq",
+  "paths": [
+   "soc_top.u_core.u_back.u_isu.g_iq[5].u_iq"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "isu_iq",
+   "isu_iq_store",
+   "ttg_onehot_mux",
+   "isu_iq_select",
+   "ttg_first_set",
+   "ttg_popcount",
+   "isu_alloc_chain",
+   "ttg_pick_k"
+  ],
+  "params": {
+   "SIZE": "32'h20",
+   "DW": "32'h4",
+   "NP": "32'h3",
+   "QID": "32'sh5",
+   "AGE_EN": "1'h0",
+   "HAS_SRC2": "1'h1",
+   "HAS_SRC3": "1'h0",
+   "HAS_CANCEL": "1'h1",
+   "SRC1_DOM": "32'sh0",
+   "SRC2_DOM": "32'sh0",
+   "FP_TAGS": "32'sh60",
+   "INT_W": "32'h8",
+   "CANCEL_N": "32'sh4"
+  }
+ },
+ "isu_wake_src": {
+  "kind": "subtree",
+  "type": "isu_wake_src",
+  "paths": [
+   "soc_top.u_core.u_back.u_isu.u_wake_src"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "isu_wake_src",
+   "isu_wake_mul",
+   "isu_alloc_chain",
+   "ttg_pick_k",
+   "ttg_onehot_mux",
+   "isu_wake_compact",
+   "isu_wake_iter",
+   "ttg_first_set"
+  ]
+ },
+ "lsu_glue": {
+  "kind": "glue",
+  "type": "lsu",
+  "paths": [
+   "soc_top.u_core.u_back.u_lsu"
+  ],
+  "absorbed": [],
+  "cut": [
+   [
+    "u_core",
+    "lp_core"
+   ]
+  ],
+  "sv_types": [
+   "lsu"
+  ]
+ },
+ "lp_core_glue": {
+  "kind": "glue",
+  "type": "lp_core",
+  "paths": [
+   "soc_top.u_core.u_back.u_lsu.u_core"
+  ],
+  "absorbed": [
+   "u_l1b",
+   "u_l3",
+   "u_ldq",
+   "u_ms",
+   "u_out",
+   "u_ptr",
+   "u_rp",
+   "u_rsvm",
+   "u_stq",
+   "u_unc",
+   "u_wake",
+   "u_wb"
+  ],
+  "cut": [
+   [
+    "u_drain",
+    "lp_drain"
+   ],
+   [
+    "u_l1",
+    "lp_l1"
+   ],
+   [
+    "u_l2",
+    "lp_l2"
+   ]
+  ],
+  "sv_types": [
+   "lp_core",
+   "lp_l1b",
+   "lp_l3",
+   "lp_ldq",
+   "ttg_onehot_to_idx",
+   "ttg_first_set",
+   "lp_pickn",
+   "ttg_pick_k",
+   "lp_wk",
+   "lp_ldq_ent",
+   "lp_ent_ms",
+   "lp_ovl",
+   "lp_ms",
+   "lp_mdp",
+   "lp_out",
+   "ttg_popcount",
+   "lp_ptr",
+   "lp_rp",
+   "ttg_onehot_mux",
+   "lp_rsv",
+   "lsu_lrsc",
+   "lp_stq",
+   "lp_stq_ent",
+   "lp_unc",
+   "lp_wake",
+   "lp_wb"
+  ]
+ },
+ "lp_drain": {
+  "kind": "subtree",
+  "type": "lp_drain",
+  "paths": [
+   "soc_top.u_core.u_back.u_lsu.u_core.u_drain"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "lp_drain",
+   "lp_wbuf",
+   "ttg_pick_k",
+   "lp_pickn",
+   "ttg_onehot_to_idx",
+   "ttg_onehot_mux"
+  ]
+ },
+ "lp_l1": {
+  "kind": "subtree",
+  "type": "lp_l1",
+  "paths": [
+   "soc_top.u_core.u_back.u_lsu.u_core.u_l1"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "lp_l1"
+  ]
+ },
+ "lp_l2": {
+  "kind": "subtree",
+  "type": "lp_l2",
+  "paths": [
+   "soc_top.u_core.u_back.u_lsu.u_core.u_l2"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "lp_l2",
+   "lp_cam",
+   "lp_ffs_p",
+   "ttg_onehot_to_idx",
+   "lp_ovl"
+  ]
+ },
+ "prf": {
+  "kind": "subtree",
+  "type": "prf",
+  "paths": [
+   "soc_top.u_core.u_back.u_prf"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "prf",
+   "prf_write_arb",
+   "ttg_onehot_mux",
+   "prf_wb_pipe",
+   "prf_regfile",
+   "prf_fp",
+   "prf_awake",
+   "ttg_popcount",
+   "prf_bypass",
+   "ttg_first_set"
+  ]
+ },
+ "ren": {
+  "kind": "subtree",
+  "type": "ren",
+  "paths": [
+   "soc_top.u_core.u_back.u_ren"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "ren",
+   "ren_core",
+   "ttg_popcount",
+   "ren_rat",
+   "ren_last_write",
+   "ttg_first_set",
+   "ttg_onehot_mux",
+   "ren_inst_pipe",
+   "ren_log",
+   "ren_handshake",
+   "ren_rank",
+   "ren_fp",
+   "ren_free_list",
+   "ren_fp_dep",
+   "ren_ckpt",
+   "ren_alloc_sel",
+   "ren_elim_sel",
+   "ttg_onehot_to_idx",
+   "ren_dep_check",
+   "ren_arch_cnt",
+   "ren_ckpt_ctl",
+   "ren_commit_filter"
+  ]
+ },
+ "rob": {
+  "kind": "subtree",
+  "type": "rob",
+  "paths": [
+   "soc_top.u_core.u_back.u_rob"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "rob",
+   "rob_core",
+   "rob_wb_decode",
+   "rob_trap_ctrl",
+   "ttg_first_set",
+   "ttg_popcount",
+   "ttg_onehot_to_idx",
+   "ttg_onehot_mux",
+   "ttg_sram_1r1w",
+   "rob_entry"
+  ]
+ },
+ "core_front_glue": {
+  "kind": "glue",
+  "type": "core_front",
+  "paths": [
+   "soc_top.u_core.u_front"
+  ],
+  "absorbed": [
+   "u_b2f",
+   "u_f2b"
+  ],
+  "cut": [
+   [
+    "u_front",
+    "front_top"
+   ]
+  ],
+  "sv_types": [
+   "core_front",
+   "core_back2front",
+   "core_front2back"
+  ]
+ },
+ "front_top_glue": {
+  "kind": "glue",
+  "type": "front_top",
+  "paths": [
+   "soc_top.u_core.u_front.u_front"
+  ],
+  "absorbed": [
+   "u_ctrl",
+   "u_fetch_buf"
+  ],
+  "cut": [
+   [
+    "u_icache",
+    "icache"
+   ],
+   [
+    "u_pred_path",
+    "front_pred_path"
+   ]
+  ],
+  "sv_types": [
+   "front_top",
+   "front_ctrl",
+   "front_fetch_buf",
+   "ttg_first_set",
+   "inst_fifo",
+   "ttg_onehot_mux"
+  ]
+ },
+ "icache_glue": {
+  "kind": "glue",
+  "type": "icache",
+  "paths": [
+   "soc_top.u_core.u_front.u_front.u_icache"
+  ],
+  "absorbed": [
+   "u_fdip",
+   "u_resp"
+  ],
+  "cut": [
+   [
+    "u_arr",
+    "icache_arr"
+   ],
+   [
+    "u_ctl",
+    "icache_ctl"
+   ],
+   [
+    "u_itlb",
+    "icache_itlb"
+   ]
+  ],
+  "sv_types": [
+   "icache",
+   "icache_fdip",
+   "icache_resp"
+  ]
+ },
+ "icache_arr": {
+  "kind": "subtree",
+  "type": "icache_arr",
+  "paths": [
+   "soc_top.u_core.u_front.u_front.u_icache.u_arr"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "icache_arr",
+   "ttg_onehot_to_idx",
+   "ttg_first_set",
+   "ttg_sram_1rw"
+  ]
+ },
+ "icache_ctl": {
+  "kind": "subtree",
+  "type": "icache_ctl",
+  "paths": [
+   "soc_top.u_core.u_front.u_front.u_icache.u_ctl"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "icache_ctl",
+   "icache_txn",
+   "icache_swap",
+   "icache_slot",
+   "icache_probe",
+   "icache_kill",
+   "icache_idle",
+   "ttg_onehot_to_idx",
+   "ttg_first_set"
+  ]
+ },
+ "icache_itlb": {
+  "kind": "subtree",
+  "type": "icache_itlb",
+  "paths": [
+   "soc_top.u_core.u_front.u_front.u_icache.u_itlb"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "icache_itlb",
+   "tlb_mmu_core",
+   "tlb_mmu_store",
+   "ttg_first_set",
+   "tlb_mmu_early",
+   "tlb_mmu_lookup",
+   "ttg_onehot_mux",
+   "tlb_mmu_lane"
+  ],
+  "params": {
+   "ENTRIES": "32'sh40"
+  }
+ },
+ "front_pred_path_glue": {
+  "kind": "glue",
+  "type": "front_pred_path",
+  "paths": [
+   "soc_top.u_core.u_front.u_front.u_pred_path"
+  ],
+  "absorbed": [
+   "u_checker",
+   "u_pd"
+  ],
+  "cut": [
+   [
+    "u_bpu",
+    "bpu"
+   ],
+   [
+    "u_head_fix",
+    "front_head_fix"
+   ]
+  ],
+  "sv_types": [
+   "front_pred_path",
+   "predecode_checker",
+   "ttg_onehot_mux",
+   "ttg_first_set",
+   "front_pd_info"
+  ]
+ },
+ "bpu_glue": {
+  "kind": "glue",
+  "type": "bpu",
+  "paths": [
+   "soc_top.u_core.u_front.u_front.u_pred_path.u_bpu"
+  ],
+  "absorbed": [
+   "u_arrays",
+   "u_cmd",
+   "u_ctl",
+   "u_eval",
+   "u_pdq",
+   "u_rf_rec"
+  ],
+  "cut": [
+   [
+    "u_brq",
+    "bpu_ftb_brq"
+   ],
+   [
+    "u_spec",
+    "bpu_spec"
+   ]
+  ],
+  "sv_types": [
+   "bpu",
+   "bpu_ftb_arrays",
+   "bpu_ftb_tab",
+   "bpu_wrbypass",
+   "bpu_plru",
+   "bpu_sram_1rw_banked",
+   "ttg_sram_1rw",
+   "bpu_uftb",
+   "bpu_ftb_itt",
+   "bpu_ftb_ex_tage",
+   "bpu_cmd",
+   "bpu_ctl",
+   "bpu_eval",
+   "bpu_pdq",
+   "ttg_sram_1r1w"
+  ]
+ },
+ "bpu_ftb_brq": {
+  "kind": "subtree",
+  "type": "bpu_ftb_brq",
+  "paths": [
+   "soc_top.u_core.u_front.u_front.u_pred_path.u_bpu.u_brq"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "bpu_ftb_brq",
+   "ttg_sram_1r1w"
+  ]
+ },
+ "bpu_spec": {
+  "kind": "subtree",
+  "type": "bpu_spec",
+  "paths": [
+   "soc_top.u_core.u_front.u_front.u_pred_path.u_bpu.u_spec"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "bpu_spec",
+   "bpu_hist_vec"
+  ]
+ },
+ "front_head_fix": {
+  "kind": "subtree",
+  "type": "front_head_fix",
+  "paths": [
+   "soc_top.u_core.u_front.u_front.u_pred_path.u_head_fix"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "front_head_fix",
+   "ttg_onehot_mux",
+   "ttg_onehot_to_idx",
+   "ttg_first_set",
+   "predecode_lane",
+   "rvc_expand"
+  ]
+ },
+ "mem_top_glue": {
+  "kind": "glue",
+  "type": "mem_top",
+  "paths": [
+   "soc_top.u_mem"
+  ],
+  "absorbed": [],
+  "cut": [
+   [
+    "u_axi",
+    "mem_axi"
+   ],
+   [
+    "u_dcache",
+    "dcache"
+   ],
+   [
+    "u_periph_wrap",
+    "mem_periph_wrap"
+   ],
+   [
+    "u_ptw",
+    "ptw_walk"
+   ],
+   [
+    "u_route",
+    "mem_route"
+   ]
+  ],
+  "sv_types": [
+   "mem_top"
+  ]
+ },
+ "mem_axi_glue": {
+  "kind": "glue",
+  "type": "mem_axi",
+  "paths": [
+   "soc_top.u_mem.u_axi"
+  ],
+  "absorbed": [
+   "u_adapt"
+  ],
+  "cut": [
+   [
+    "u_axi",
+    "axi_subsys"
+   ]
+  ],
+  "sv_types": [
+   "mem_axi",
+   "axi_cpu_port_adapter",
+   "axi_cpu_port_chan"
+  ]
+ },
+ "axi_subsys_glue": {
+  "kind": "glue",
+  "type": "axi_subsys",
+  "paths": [
+   "soc_top.u_mem.u_axi.u_axi"
+  ],
+  "absorbed": [],
+  "cut": [
+   [
+    "u_ic",
+    "axi_interconnect"
+   ],
+   [
+    "u_llc",
+    "axi_llc"
+   ]
+  ],
+  "sv_types": [
+   "axi_subsys"
+  ]
+ },
+ "axi_interconnect": {
+  "kind": "subtree",
+  "type": "axi_interconnect",
+  "paths": [
+   "soc_top.u_mem.u_axi.u_axi.u_ic"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "axi_interconnect",
+   "axi_ic_wr",
+   "ttg_first_set",
+   "axi_ic_stage",
+   "axi_ic_resp",
+   "axi_ic_rd",
+   "axi_ic_haz",
+   "axi_ic_aw",
+   "axi_ic_ar",
+   "ttg_onehot_to_idx"
+  ]
+ },
+ "axi_llc_glue": {
+  "kind": "glue",
+  "type": "axi_llc",
+  "paths": [
+   "soc_top.u_mem.u_axi.u_axi.u_llc"
+  ],
+  "absorbed": [],
+  "cut": [
+   [
+    "u_core",
+    "axi_llc_core"
+   ]
+  ],
+  "sv_types": [
+   "axi_llc"
+  ]
+ },
+ "axi_llc_core_glue": {
+  "kind": "glue",
+  "type": "axi_llc_core",
+  "paths": [
+   "soc_top.u_mem.u_axi.u_axi.u_llc.u_core"
+  ],
+  "absorbed": [
+   "g_rq[0].u_rq",
+   "g_rq[1].u_rq",
+   "g_rq[2].u_rq",
+   "g_rq[3].u_rq",
+   "g_wp[0].u_wp",
+   "g_wp[1].u_wp",
+   "u_lk_ms",
+   "u_lookup",
+   "u_memwr",
+   "u_rdacc",
+   "u_refill",
+   "u_refill_merge",
+   "u_victim",
+   "u_wsched"
+  ],
+  "cut": [
+   [
+    "u_bingo",
+    "axi_llc_bingo"
+   ],
+   [
+    "u_bop",
+    "axi_llc_bop"
+   ],
+   [
+    "u_mshr",
+    "axi_llc_mshr"
+   ],
+   [
+    "u_resolve",
+    "axi_llc_resolve"
+   ],
+   [
+    "u_tables",
+    "axi_llc_tables"
+   ]
+  ],
+  "sv_types": [
+   "axi_llc_core",
+   "axi_llc_rq",
+   "axi_llc_wport",
+   "axi_llc_linecam",
+   "axi_llc_lookup",
+   "axi_llc_memwr",
+   "axi_llc_rdacc",
+   "axi_llc_rrpick",
+   "ttg_onehot_to_idx",
+   "ttg_first_set",
+   "axi_llc_refill",
+   "axi_llc_merge",
+   "axi_llc_victim",
+   "axi_llc_wsched"
+  ]
+ },
+ "axi_llc_bingo": {
+  "kind": "subtree",
+  "type": "axi_llc_bingo",
+  "paths": [
+   "soc_top.u_mem.u_axi.u_axi.u_llc.u_core.u_bingo"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "axi_llc_bingo",
+   "axi_llc_pfq",
+   "axi_llc_bingo_pht",
+   "ttg_popcount",
+   "ttg_sram_1rw",
+   "ttg_onehot_to_idx",
+   "ttg_first_set",
+   "axi_llc_bingo_agt"
+  ]
+ },
+ "axi_llc_bop": {
+  "kind": "subtree",
+  "type": "axi_llc_bop",
+  "paths": [
+   "soc_top.u_mem.u_axi.u_axi.u_llc.u_core.u_bop"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "axi_llc_bop",
+   "axi_llc_pfq",
+   "axi_llc_linecam"
+  ]
+ },
+ "axi_llc_mshr": {
+  "kind": "subtree",
+  "type": "axi_llc_mshr",
+  "paths": [
+   "soc_top.u_mem.u_axi.u_axi.u_llc.u_core.u_mshr"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "axi_llc_mshr",
+   "ttg_onehot_mux",
+   "ttg_first_set",
+   "ttg_onehot_to_idx",
+   "axi_llc_mshr_ent"
+  ]
+ },
+ "axi_llc_resolve": {
+  "kind": "subtree",
+  "type": "axi_llc_resolve",
+  "paths": [
+   "soc_top.u_mem.u_axi.u_axi.u_llc.u_core.u_resolve"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "axi_llc_resolve",
+   "axi_llc_waypick",
+   "ttg_onehot_to_idx",
+   "ttg_first_set",
+   "axi_llc_merge",
+   "ttg_onehot_mux"
+  ]
+ },
+ "axi_llc_tables": {
+  "kind": "subtree",
+  "type": "axi_llc_tables",
+  "paths": [
+   "soc_top.u_mem.u_axi.u_axi.u_llc.u_core.u_tables"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "axi_llc_tables",
+   "ttg_sram_1r1w"
+  ]
+ },
+ "dcache_glue": {
+  "kind": "glue",
+  "type": "dcache",
+  "paths": [
+   "soc_top.u_mem.u_dcache"
+  ],
+  "absorbed": [
+   "u_fill",
+   "u_ld",
+   "u_resp",
+   "u_st",
+   "u_wb"
+  ],
+  "cut": [
+   [
+    "u_arr",
+    "dcache_arr"
+   ],
+   [
+    "u_mshr",
+    "dcache_mshr"
+   ],
+   [
+    "u_pf",
+    "dcache_pf"
+   ],
+   [
+    "u_s1",
+    "dcache_s1"
+   ]
+  ],
+  "sv_types": [
+   "dcache",
+   "dcache_s2_fill",
+   "ttg_first_set",
+   "dcache_s2_ld",
+   "dcache_resp",
+   "dcache_s2_st",
+   "dcache_wb",
+   "dcache_wb_find"
+  ]
+ },
+ "dcache_arr": {
+  "kind": "subtree",
+  "type": "dcache_arr",
+  "paths": [
+   "soc_top.u_mem.u_dcache.u_arr"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "dcache_arr",
+   "dcache_bank",
+   "ttg_sram_1r1w"
+  ]
+ },
+ "dcache_mshr": {
+  "kind": "subtree",
+  "type": "dcache_mshr",
+  "paths": [
+   "soc_top.u_mem.u_dcache.u_mshr"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "dcache_mshr",
+   "ttg_first_set",
+   "ttg_popcount",
+   "ttg_onehot_mux",
+   "ttg_onehot_to_idx",
+   "dcache_mshr_alloc",
+   "ttg_pick_k"
+  ]
+ },
+ "dcache_pf": {
+  "kind": "subtree",
+  "type": "dcache_pf",
+  "paths": [
+   "soc_top.u_mem.u_dcache.u_pf"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "dcache_pf",
+   "dcache_pf_berti_tab",
+   "ttg_pick_k",
+   "ttg_onehot_to_idx",
+   "ttg_first_set",
+   "ttg_onehot_mux",
+   "dcache_pf_berti_hist",
+   "dcache_pf_berti_gen"
+  ]
+ },
+ "dcache_s1": {
+  "kind": "subtree",
+  "type": "dcache_s1",
+  "paths": [
+   "soc_top.u_mem.u_dcache.u_s1"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "dcache_s1"
+  ]
+ },
+ "mem_periph_wrap": {
+  "kind": "subtree",
+  "type": "mem_periph_wrap",
+  "paths": [
+   "soc_top.u_mem.u_periph_wrap"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "mem_periph_wrap",
+   "peripheral_axi",
+   "peripheral_axi_fmt",
+   "peripheral_axi_ctl"
+  ],
+  "params": {
+   "EXT_MMIO_EN": "1'h0"
+  }
+ },
+ "ptw_walk": {
+  "kind": "subtree",
+  "type": "ptw_walk",
+  "paths": [
+   "soc_top.u_mem.u_ptw"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "ptw_walk",
+   "ptw_walk_engine",
+   "ptw_walk_pte",
+   "ptw_walk_l2tlb",
+   "ttg_sram_1rw",
+   "ptw_walk_client"
+  ]
+ },
+ "mem_route": {
+  "kind": "subtree",
+  "type": "mem_route",
+  "paths": [
+   "soc_top.u_mem.u_route"
+  ],
+  "absorbed": [],
+  "cut": [],
+  "sv_types": [
+   "mem_route",
+   "mem_route_state",
+   "mem_route_resp",
+   "mem_route_req"
+  ]
+ }
+}

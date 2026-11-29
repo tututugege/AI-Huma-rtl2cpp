@@ -1,0 +1,374 @@
+[
+ {
+  "unit": "isu_iq_q2",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 136
+ },
+ {
+  "unit": "isu_iq_q1",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 145
+ },
+ {
+  "unit": "isu_iq_q3",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 148
+ },
+ {
+  "unit": "isu_iq_q0",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 152
+ },
+ {
+  "unit": "axi_llc_core_glue",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 236
+ },
+ {
+  "unit": "isu_iq_q4",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 121
+ },
+ {
+  "unit": "ftq_ibuf",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 132
+ },
+ {
+  "unit": "ren",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 288
+ },
+ {
+  "unit": "isu_iq_q5",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 154
+ },
+ {
+  "unit": "bpu_glue",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 308
+ },
+ {
+  "unit": "axi_interconnect",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 202
+ },
+ {
+  "unit": "axi_llc_bingo",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 168
+ },
+ {
+  "unit": "lp_core_glue",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 419
+ },
+ {
+  "unit": "back_top_glue",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 131
+ },
+ {
+  "unit": "dispatch",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 190
+ },
+ {
+  "unit": "rob",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 205
+ },
+ {
+  "unit": "dcache_glue",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 187
+ },
+ {
+  "unit": "ptw_walk",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 212
+ },
+ {
+  "unit": "dcache_pf",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 254
+ },
+ {
+  "unit": "prf",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 159
+ },
+ {
+  "unit": "icache_itlb",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 137
+ },
+ {
+  "unit": "icache_ctl",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 149
+ },
+ {
+  "unit": "csr",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 152
+ },
+ {
+  "unit": "tlb_mmu",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 179
+ },
+ {
+  "unit": "isu_wake_src",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 109
+ },
+ {
+  "unit": "fp_pipe_unit_fma",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 193
+ },
+ {
+  "unit": "isu_glue",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 230
+ },
+ {
+  "unit": "icache_arr",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 145
+ },
+ {
+  "unit": "front_top_glue",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 100
+ },
+ {
+  "unit": "fp_pipe_unit_fmisc",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 159
+ },
+ {
+  "unit": "fp_div_unit",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 137
+ },
+ {
+  "unit": "icache_glue",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 152
+ },
+ {
+  "unit": "front_head_fix",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 195
+ },
+ {
+  "unit": "exu_ctrl",
+  "check_first_try": false,
+  "final_ok": false,
+  "seconds": 500
+ },
+ {
+  "unit": "dcache_mshr",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 123
+ },
+ {
+  "unit": "idu",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 200
+ },
+ {
+  "unit": "axi_llc_mshr",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 159
+ },
+ {
+  "unit": "lp_drain",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 198
+ },
+ {
+  "unit": "alu",
+  "check_first_try": false,
+  "final_ok": false,
+  "seconds": 211
+ },
+ {
+  "unit": "exu_glue",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 176
+ },
+ {
+  "unit": "front_pred_path_glue",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 125
+ },
+ {
+  "unit": "div_unit",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 88
+ },
+ {
+  "unit": "core_front_glue",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 134
+ },
+ {
+  "unit": "mem_periph_wrap",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 58
+ },
+ {
+  "unit": "dcache_arr",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 169
+ },
+ {
+  "unit": "bpu_spec",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 182
+ },
+ {
+  "unit": "mem_top_glue",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 89
+ },
+ {
+  "unit": "core_top_glue",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 42
+ },
+ {
+  "unit": "lp_l1",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 147
+ },
+ {
+  "unit": "mem_axi_glue",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 99
+ },
+ {
+  "unit": "bpu_ftb_brq",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 96
+ },
+ {
+  "unit": "mem_route",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 105
+ },
+ {
+  "unit": "dcache_s1",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 123
+ },
+ {
+  "unit": "axi_llc_resolve",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 89
+ },
+ {
+  "unit": "axi_llc_bop",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 102
+ },
+ {
+  "unit": "mul_unit",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 57
+ },
+ {
+  "unit": "soc_top_glue",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 43
+ },
+ {
+  "unit": "axi_llc_tables",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 138
+ },
+ {
+  "unit": "lsu_glue",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 92
+ },
+ {
+  "unit": "fp_pipe_unit_i2f",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 119
+ },
+ {
+  "unit": "axi_llc_glue",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 83
+ },
+ {
+  "unit": "lp_l2",
+  "check_first_try": true,
+  "final_ok": true,
+  "seconds": 155
+ }
+]

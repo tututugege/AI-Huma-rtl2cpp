@@ -1,0 +1,128 @@
+11:40:08 run GPT-6.2: 62 tasks, 8 workers
+11:40:08 start lp_core_glue
+11:40:08 start bpu_glue
+11:40:08 start ren
+11:40:08 start axi_llc_core_glue
+11:40:08 start isu_iq_q0
+11:40:08 start isu_iq_q1
+11:40:08 start isu_iq_q2
+11:40:08 start isu_iq_q3
+11:42:24 end   isu_iq_q2 ok=True 136s
+11:42:24 start isu_iq_q4
+11:42:33 end   isu_iq_q1 ok=True 145s
+11:42:33 start isu_iq_q5
+11:42:36 end   isu_iq_q3 ok=True 148s
+11:42:36 start axi_interconnect
+11:42:40 end   isu_iq_q0 ok=True 152s
+11:42:40 start ftq_ibuf
+11:44:04 end   axi_llc_core_glue ok=True 236s
+11:44:04 start axi_llc_bingo
+11:44:25 end   isu_iq_q4 ok=True 121s
+11:44:25 start dcache_pf
+11:44:53 end   ftq_ibuf ok=True 132s
+11:44:53 start rob
+11:44:56 end   ren ok=True 288s
+11:44:56 start ptw_walk
+11:45:07 end   isu_iq_q5 ok=True 154s
+11:45:07 start dispatch
+11:45:16 end   bpu_glue ok=True 308s
+11:45:16 start dcache_glue
+11:45:58 end   axi_interconnect ok=True 202s
+11:45:58 start back_top_glue
+11:46:52 end   axi_llc_bingo ok=True 168s
+11:46:52 start exu_ctrl
+11:47:07 end   lp_core_glue ok=True 419s
+11:47:07 start prf
+11:48:09 end   back_top_glue ok=True 131s
+11:48:09 start isu_glue
+11:48:17 end   dispatch ok=True 190s
+11:48:17 start icache_ctl
+11:48:18 end   rob ok=True 205s
+11:48:18 start icache_itlb
+11:48:23 end   dcache_glue ok=True 187s
+11:48:23 start tlb_mmu
+11:48:28 end   ptw_walk ok=True 212s
+11:48:28 start fp_pipe_unit_fma
+11:48:38 end   dcache_pf ok=True 254s
+11:48:38 start csr
+11:49:46 end   prf ok=True 159s
+11:49:46 start isu_wake_src
+11:50:35 end   icache_itlb ok=True 137s
+11:50:35 start fp_pipe_unit_fmisc
+11:50:46 end   icache_ctl ok=True 149s
+11:50:46 start icache_arr
+11:51:10 end   csr ok=True 152s
+11:51:10 start fp_div_unit
+11:51:22 end   tlb_mmu ok=True 179s
+11:51:22 start icache_glue
+11:51:27 fix   exu_ctrl
+11:51:35 end   isu_wake_src ok=True 109s
+11:51:35 start front_top_glue
+11:51:41 end   fp_pipe_unit_fma ok=True 193s
+11:51:41 start front_head_fix
+11:51:59 end   isu_glue ok=True 230s
+11:51:59 start idu
+11:53:11 end   icache_arr ok=True 145s
+11:53:11 start lp_drain
+11:53:14 end   front_top_glue ok=True 100s
+11:53:14 start dcache_mshr
+11:53:15 end   fp_pipe_unit_fmisc ok=True 159s
+11:53:15 start alu
+11:53:27 end   fp_div_unit ok=True 137s
+11:53:27 start axi_llc_mshr
+11:53:54 end   icache_glue ok=True 152s
+11:53:54 start exu_glue
+11:54:56 end   front_head_fix ok=True 195s
+11:54:56 start dcache_arr
+11:55:08 fix   alu
+11:55:12 end   exu_ctrl ok=False 500s
+11:55:12 start front_pred_path_glue
+11:55:17 end   dcache_mshr ok=True 123s
+11:55:17 start bpu_spec
+11:55:20 end   idu ok=True 200s
+11:55:20 start core_front_glue
+11:56:05 end   axi_llc_mshr ok=True 159s
+11:56:05 start div_unit
+11:56:29 end   lp_drain ok=True 198s
+11:56:29 start lp_l1
+11:56:46 end   alu ok=False 211s
+11:56:46 start mem_periph_wrap
+11:56:50 end   exu_glue ok=True 176s
+11:56:50 start mem_top_glue
+11:57:17 end   front_pred_path_glue ok=True 125s
+11:57:17 start mem_axi_glue
+11:57:34 end   div_unit ok=True 88s
+11:57:34 start mem_route
+11:57:34 end   core_front_glue ok=True 134s
+11:57:34 start bpu_ftb_brq
+11:57:44 end   mem_periph_wrap ok=True 58s
+11:57:44 start core_top_glue
+11:57:45 end   dcache_arr ok=True 169s
+11:57:45 start dcache_s1
+11:58:19 end   bpu_spec ok=True 182s
+11:58:19 start axi_llc_resolve
+11:58:19 end   mem_top_glue ok=True 89s
+11:58:19 start axi_llc_bop
+11:58:26 end   core_top_glue ok=True 42s
+11:58:26 start axi_llc_tables
+11:58:56 end   lp_l1 ok=True 147s
+11:58:56 start fp_pipe_unit_i2f
+11:58:57 end   mem_axi_glue ok=True 99s
+11:58:57 start lp_l2
+11:59:10 end   bpu_ftb_brq ok=True 96s
+11:59:10 start mul_unit
+11:59:19 end   mem_route ok=True 105s
+11:59:19 start lsu_glue
+11:59:48 end   dcache_s1 ok=True 123s
+11:59:48 start soc_top_glue
+11:59:48 end   axi_llc_resolve ok=True 89s
+11:59:48 start axi_llc_glue
+12:00:02 end   axi_llc_bop ok=True 102s
+12:00:07 end   mul_unit ok=True 57s
+12:00:30 end   soc_top_glue ok=True 43s
+12:00:44 end   axi_llc_tables ok=True 138s
+12:00:51 end   lsu_glue ok=True 92s
+12:00:55 end   fp_pipe_unit_i2f ok=True 119s
+12:01:11 end   axi_llc_glue ok=True 83s
+12:01:32 end   lp_l2 ok=True 155s
+12:01:32 all done
